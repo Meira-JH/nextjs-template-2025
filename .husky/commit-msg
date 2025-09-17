@@ -1,0 +1,10 @@
+
+commit_msg_file=$1
+commit_msg=$(cat "$commit_msg_file")
+
+pattern='^(feat|fix|imprv): TASK-[0-9]+ .{10,}$'
+
+if ! echo "$commit_msg" | grep -Eq "$pattern"; then
+  echo "\n⛔️ Commit message must start with 'feat:', 'fix:', or 'imprv:', include 'TASK-' and be at least 18 characters.\nExample: feat: TASK-1 [description]\n"
+  exit 1
+fi
